@@ -1,0 +1,214 @@
+import React from "react";
+import { useLocation } from "react-router-dom";
+
+function MedicalReport() {
+  const location = useLocation();
+  const scanUrl = location.state?.scanUrl;
+  const scanType = location.state?.scanType || "X-Ray";
+  const patientName = location.state?.patientName || "Not Provided";
+  const patientId = location.state?.patientId || "Not Provided";
+  const patientAge = location.state?.patientAge || "Not Provided";
+  const patientGender = location.state?.patientGender || "Not Provided";
+  return (
+    <div className="report-page">
+
+      <div className="report-container">
+
+        <div className="report-top">
+          <div>
+            <span className="report-brand">Q-MED AI</span>
+            <h1>Medical AI Analysis Report</h1>
+            <p>Hybrid CNN + Quantum ML Assessment</p>
+          </div>
+
+          <div className="report-status">
+            ANALYSIS COMPLETED
+          </div>
+        </div>
+
+
+        <div className="report-section">
+          <h2>Patient Information</h2>
+
+          <div className="patient-grid">
+
+            <div>
+              <strong>Patient Name</strong>
+              <span>{patientName}</span>
+            </div>
+
+            <div>
+              <strong>Patient ID</strong>
+              <span>{patientId}</span>
+            </div>
+
+
+            <div>
+              <strong>Age</strong>
+              <span>{patientAge}</span>
+            </div>
+
+            <div>
+              <strong>Gender</strong>
+              <span>{patientGender}</span>
+            </div>
+
+            <div>
+              <span>Scan Type</span>
+              <strong>{scanType}</strong>
+            </div>
+
+            <div>
+              <span>Analysis Date</span>
+              <strong>14 September 2026</strong>
+            </div>
+
+          </div>
+        </div>
+
+        {scanUrl && (
+            <div className="report-section report-scan-section">
+                <h2>Uploaded Medical Scan</h2>
+                <div className="report-scan-preview">
+                    <img
+                        src={scanUrl}
+                        alt={`${scanType} Medical Scan`}
+                    />
+
+                    <div className="scan-info">
+                        <span>SCAN TYPE</span>
+                        <strong>{scanType}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+        )}
+        <div className="report-section">
+          <h2>AI + Quantum ML Analysis</h2>
+
+          <div className="report-model-grid">
+
+            <div className="report-model">
+              <span>CNN Feature Analysis</span>
+              <strong>61%</strong>
+              <small>Feature-based assessment</small>
+            </div>
+
+            <div className="report-model">
+              <span>Quantum ML Analysis</span>
+              <strong>67%</strong>
+              <small>Quantum-enhanced assessment</small>
+            </div>
+
+            <div className="report-model">
+              <span>Combined Risk Score</span>
+              <strong>64%</strong>
+              <small>Hybrid model output</small>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div className="report-section">
+
+          <h2>Risk Assessment</h2>
+
+          <div className="report-risk">
+
+            <div className="risk-label">
+              <span>AI-Assisted Risk Level</span>
+              <strong>MODERATE</strong>
+            </div>
+
+            <div className="risk-bar">
+              <div className="risk-fill"></div>
+            </div>
+
+            <div className="risk-percentage">
+              Risk Score: <strong>64%</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div className="report-section recommendation-report">
+
+          <h2>Doctor Support Recommendation</h2>
+
+          <p>
+            The hybrid AI + Quantum ML prototype has identified a
+            moderate-risk pattern. Further clinical evaluation and
+            professional review are recommended before making any
+            medical decision.
+          </p>
+
+        </div>
+
+
+        <div className="report-section">
+
+          <h2>Analysis Pipeline</h2>
+
+          <div className="pipeline">
+
+            <div className="pipeline-item">
+              <span>✓</span>
+              Image Preparation
+            </div>
+
+            <div className="pipeline-item">
+              <span>✓</span>
+              CNN Feature Extraction
+            </div>
+
+            <div className="pipeline-item">
+              <span>✓</span>
+              Quantum ML Analysis
+            </div>
+
+            <div className="pipeline-item">
+              <span>✓</span>
+              Risk Prediction
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div className="report-warning">
+
+          <strong>Important Clinical Disclaimer</strong>
+
+          <p>
+            This report is generated by an AI-assisted prototype for
+            clinical decision support. It is not a medical diagnosis
+            and must not replace evaluation by a qualified healthcare
+            professional.
+          </p>
+
+        </div>
+
+
+        <div className="report-actions">
+
+          <button
+            className="print-report-btn"
+            onClick={() => window.print()}
+          >
+            Print / Save Report
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default MedicalReport;
